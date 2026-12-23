@@ -9,6 +9,12 @@ on-chain program's internals.
 
 - `src/lib.rs` — `Mollusk<'a>` wrapper + `execute_with_sysvar` entry point
 - `src/error.rs` — self-contained `MolluskError` (no dependency on `rome_evm::error`)
+- `tests/fixtures/` — two third-party test programs (see its README)
+
+Two engines are kept per thread. `execute_with_sysvar` / `execute_with_sysvar_at` use one;
+`execute_with_sysvar_at_cu_limit` uses the other, with a compute-unit limit for the call and a
+program cache that reloads a program when its code changes. Both take rent from the chain
+again at an epoch change.
 
 ## Usage
 
