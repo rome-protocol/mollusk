@@ -1296,6 +1296,7 @@ dependencies = [
 name = "mollusk"
 version = "0.1.0"
 dependencies = [
+ "bincode",
  "mollusk-svm",
  "mollusk-svm-result",
  "solana-account",
